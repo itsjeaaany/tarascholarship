@@ -106,35 +106,41 @@
         </div>
 
         <div class="grid grid-3" style="margin-top: 4rem;">
-        <div class="card">
-            <h2 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--dark-sky);"> For Students</h2>
-            <p style="line-height: 1.6; margin-bottom: 1rem;">
-                Browse your scholarship opportunities, view applications with ease, and find your dream scholarship.
-            </p>
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <h2 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--dark-sky);"> For Students</h2>
+                <p style="line-height: 1.6; margin-bottom: 1rem;">
+                    Browse your scholarship opportunities, view applications with ease, and find your dream scholarship.
+                </p>
+            </div>
             @guest
-                <a href="{{ route('register') }}" class="btn btn-primary" style="width: 100%;">Get Started</a>
+                <a href="{{ route('register') }}" class="btn btn-primary" style="width: 100%; margin-top: auto;">Get Started</a>
             @else
-                <a href="{{ route('scholarships.index') }}" class="btn btn-primary" style="width: 100%;">View Scholarships</a>
+                <a href="{{ route('scholarships.index') }}" class="btn btn-primary" style="width: 100%; margin-top: auto;">View Scholarships</a>
             @endguest
         </div>
 
-        <div class="card">
-            <h2 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--dark-sky);"> Available Now</h2>
-            <p style="line-height: 1.6; margin-bottom: 1rem;">
-                Multiple scholarships from Davao City's Government, schools, organizations and institutions. Ranging from ₱15,000 to ₱270,000 in financial support.
-            </p>
-            <a href="{{ route('scholarships.index') }}" class="btn btn-primary" style="width: 100%;">Browse All</a>
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <h2 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--dark-sky);"> Available Now</h2>
+                <p style="line-height: 1.6; margin-bottom: 1rem;">
+                    Multiple scholarships from Davao City's Government, schools, organizations and institutions. Ranging from ₱15,000 to ₱270,000 in financial support.
+                </p>
+            </div>
+            <a href="{{ route('scholarships.index') }}" class="btn btn-primary" style="width: 100%; margin-top: auto;">Browse All</a>
         </div>
 
-        <div class="card">
-            <h2 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--dark-sky);"> Easy Process</h2>
-            <p style="line-height: 1.6; margin-bottom: 1rem;">
-                Register → Browse Scholarships → View Scholarship Details → View Application → Apply. It's that simple!
-            </p>
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <h2 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--dark-sky);"> Easy Process</h2>
+                <p style="line-height: 1.6; margin-bottom: 1rem;">
+                    Register → Browse Scholarships → View Scholarship Details → View Application → Apply. It's that simple!
+                </p>
+            </div>
             @guest
-                <a href="{{ route('login') }}" class="btn btn-primary" style="width: 100%;">Login</a>
+                <a href="{{ route('login') }}" class="btn btn-primary" style="width: 100%; margin-top: auto;">Login</a>
             @else
-                <a href="{{ route('scholarships.my-applications') }}" class="btn btn-primary" style="width: 100%;">My Applications</a>
+                <a href="{{ route('scholarships.my-applications') }}" class="btn btn-primary" style="width: 100%; margin-top: auto;">My Applications</a>
             @endguest
         </div>
     </div>

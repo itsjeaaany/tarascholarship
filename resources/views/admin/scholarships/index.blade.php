@@ -41,7 +41,7 @@
                             <td>{{ $scholarship->application_deadline->format('M d, Y') }}</td>
                             <td><span class="badge badge-{{ $scholarship->status }}">{{ ucfirst($scholarship->status) }}</span></td>
                             <td>
-                                <div class="button-group">
+                                <div class="button-group" style="display: flex; justify-content: center; align-items: center; gap: 0.75rem;">
                                     <a href="{{ route('admin.scholarships.edit', $scholarship) }}" class="btn btn-primary" style="font-size: 0.9rem; padding: 0.5rem 1rem;">Edit</a>
                                     <form action="{{ route('admin.scholarships.destroy', $scholarship) }}" method="POST" style="display: inline;">
                                         @csrf

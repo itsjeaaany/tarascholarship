@@ -3,6 +3,52 @@
 @section('title', $scholarship->title)
 
 @section('content')
+    <style>
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--sky-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-sky);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: #6B7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #4B5563;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(75, 85, 99, 0.3);
+        }
+
+        .btn-success {
+            background-color: #10B981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+    </style>
     <div style="margin-bottom: 2rem;">
         <a href="{{ route('scholarships.index') }}" style="color: var(--sky-blue); text-decoration: none; margin-bottom: 1rem; display: inline-block;">← Back to Scholarships</a>
         <div style="background: linear-gradient(135deg, var(--sky-blue) 0%, var(--dark-sky) 100%); color: white; padding: 2rem; border-radius: 8px; position: relative; min-height: 200px; display: flex; flex-direction: column; justify-content: center;" @if($scholarship->photo) class="has-photo" style="background: linear-gradient(135deg, rgba(2, 132, 199, 0.9) 0%, rgba(3, 105, 161, 0.9) 100%), url('{{ asset('storage/' . $scholarship->photo) }}'); background-size: cover; background-position: center;" @endif>
@@ -32,6 +78,14 @@
             <p style="font-size: 1.1rem; opacity: 0.9;">{{ $scholarship->provider }}</p>
         </div>
     </div>
+
+    @if(Auth::check())
+        <div style="margin-bottom: 1.5rem;">
+            <a href="{{ route('scholarships.dashboard', $scholarship) }}" style="color: white; text-decoration: none; background-color: var(--sky-blue); padding: 0.75rem 1.5rem; border-radius: 6px; display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='var(--dark-sky)'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(2, 132, 199, 0.3)'" onmouseout="this.style.backgroundColor='var(--sky-blue)'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                📊 View My Dashboard
+            </a>
+        </div>
+    @endif
 
     <div class="grid grid-2">
         <div>
@@ -179,12 +233,44 @@
         <div>
             <div class="card">
                 <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--dark-sky);">Description</h2>
-                <p style="line-height: 1.6; margin-bottom: 1.5rem;">{{ $scholarship->description }}</p>
+                
+                @php
+                    $lines = array_filter(
+                        array_map('trim', explode("\n", $scholarship->description)),
+                        fn($line) => !empty($line)
+                    );
+                @endphp
 
-                <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--dark-sky);">Requirements</h2>
-                <div style="line-height: 1.8;">
-                    {!! nl2br(e($scholarship->requirements)) !!}
-                </div>
+                @if(count($lines) > 0)
+                    <ul style="list-style-position: inside; line-height: 1.8; color: #374151; padding: 0; margin: 0;">
+                        @foreach($lines as $line)
+                            <li style="margin-bottom: 0.75rem; color: #374151;">{{ $line }}</li>
+                        @endforeach
+                    </ul>
+                @else
+                    <p style="line-height: 1.6; margin-bottom: 1.5rem;">{{ $scholarship->description }}</p>
+                @endif
+
+                <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--dark-sky); margin-top: 2rem;">Requirements</h2>
+                
+                @php
+                    $requirements = array_filter(
+                        array_map('trim', explode("\n", $scholarship->requirements)),
+                        fn($line) => !empty($line)
+                    );
+                @endphp
+
+                @if(count($requirements) > 0)
+                    <ul style="list-style-position: inside; line-height: 1.8; color: #374151; padding: 0; margin: 0;">
+                        @foreach($requirements as $requirement)
+                            <li style="margin-bottom: 0.75rem; color: #374151;">{{ $requirement }}</li>
+                        @endforeach
+                    </ul>
+                @else
+                    <div style="line-height: 1.8;">
+                        {!! nl2br(e($scholarship->requirements)) !!}
+                    </div>
+                @endif
             </div>
         </div>
     </div>

@@ -3,6 +3,52 @@
 @section('title', 'Available Scholarships')
 
 @section('content')
+    <style>
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--sky-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-sky);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: #6B7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #4B5563;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(75, 85, 99, 0.3);
+        }
+
+        .btn-success {
+            background-color: #10B981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+    </style>
     <div style="margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
         <div>
             <h1 style="font-size: 2.5rem; font-weight: 700; color: #0284C7; margin-bottom: 0.5rem;">Available Scholarships</h1>
@@ -61,7 +107,12 @@
                         </div>
                     </div>
                     <div class="scholarship-card-footer">
-                        <a href="{{ route('scholarships.show', $scholarship) }}" class="btn btn-primary" style="width: 100%; text-align: center;">View Details & Apply</a>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <a href="{{ route('scholarships.show', $scholarship) }}" class="btn btn-primary" style="width: 100%; text-align: center; padding: 0.85rem 1rem; text-decoration: none; display: block; border-radius: 6px;">📖 View Details</a>
+                            @auth
+                                <a href="{{ route('scholarships.dashboard', $scholarship) }}" class="btn btn-secondary" style="width: 100%; text-align: center; padding: 0.85rem 1rem; text-decoration: none; display: block; border-radius: 6px;">📊 My Dashboard</a>
+                            @endauth
+                        </div>
                     </div>
                 </div>
             @endforeach

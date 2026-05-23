@@ -13,6 +13,7 @@ Route::get('/', function () {
 // Scholarship routes for students
 Route::get('/scholarships', [ScholarshipController::class, 'index'])->name('scholarships.index');
 Route::get('/scholarships/{scholarship}', [ScholarshipController::class, 'show'])->name('scholarships.show');
+Route::get('/scholarships/{scholarship}/dashboard', [ScholarshipController::class, 'dashboard'])->name('scholarships.dashboard');
 
 Route::middleware('auth')->group(function () {
     // Student scholarship applications

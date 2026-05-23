@@ -182,4 +182,47 @@ class ScholarshipController extends Controller
         return redirect()->route('scholarships.show', $scholarship)->with('success', $message);
     }
 
+    public function dashboard(Scholarship $scholarship)
+    {
+        $user = Auth::user();
+        
+        if (!$user) {
+            return redirect()->route('login')->with('info', 'Please log in to view your scholarship dashboard.');
+        }
+
+        // Get the user's application for this scholarship
+        $application = ScholarshipApplication::where('user_id', $user->id)
+            ->where('scholarship_id', $scholarship->id)
+            ->first();
+
+        // If no application exists, create a viewed record
+        if (!$application) {
+            $application = ScholarshipApplication::create([
+                'user_id' => $user->id,
+                'scholarship_id' => $scholarship->id,
+                'status' => 'viewed',
+                'applicant_name' => $user->name,
+                'applicant_email' => $user->email,
+                'applicant_phone' => $user->phone,
+                'applicant_address' => $user->address,
+            ]);
+        } else {
+            // Update view record
+            $application->update([
+                'applicant_name' => $user->name,
+                'applicant_email' => $user->email,
+                'applicant_phone' => $user->phone,
+                'applicant_address' => $user->address,
+            ]);
+        }
+
+        // Get all view records for this scholarship
+        $viewCount = ScholarshipApplication::where('scholarship_id', $scholarship->id)->count();
+        $appliedCount = ScholarshipApplication::where('scholarship_id', $scholarship->id)
+            ->whereNotNull('application_letter')
+            ->count();
+
+        return view('scholarships.dashboard', compact('scholarship', 'application', 'viewCount', 'appliedCount'));
+    }
+
 }
